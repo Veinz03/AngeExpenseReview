@@ -144,7 +144,7 @@ export default function App() {
         <div className="error-mark"><AlertCircle size={23} /></div>
         <p className="mt-4 font-display text-2xl text-ink">We couldn’t reach your finance records</p>
         <p className="mt-2 max-w-md text-center text-sm leading-relaxed text-ink/55">{loadError}</p>
-        <p className="mt-3 max-w-md text-center text-xs leading-relaxed text-ink/45">Make sure PostgreSQL is running and `DATABASE_URL` is set in the backend environment.</p>
+        <p className="mt-3 max-w-md text-center text-xs leading-relaxed text-ink/45">Check that VITE_API_URL points to the Express API. For local use, start the API and make sure DATABASE_URL is set for PostgreSQL.</p>
         <button className="button-primary mt-6" onClick={() => { setLoading(true); refresh().catch(() => {}); }}>Try again</button>
       </main>
     );

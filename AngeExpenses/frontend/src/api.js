@@ -1,6 +1,14 @@
-const API_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const normalizedApiUrl = configuredApiUrl?.replace(/\/+$/, '');
+const API_URL = normalizedApiUrl
+  ? (/\/api$/i.test(normalizedApiUrl) ? normalizedApiUrl : `${normalizedApiUrl}/api`)
+  : import.meta.env.DEV ? '/api' : '';
 
 async function request(path, options = {}) {
+  if (!API_URL) {
+    throw new Error('Finance API is not configured. Set VITE_API_URL to your Express API URL and rebuild the frontend.');
+  }
+
   let response;
   try {
     response = await fetch(`${API_URL}${path}`, {
@@ -14,11 +22,17 @@ async function request(path, options = {}) {
     throw new Error('Could not reach the finance service. Check your connection and try again.');
   }
 
+  if (response.status === 204) return null;
+
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    throw new Error('The finance service returned a web page instead of API data. Check that VITE_API_URL points to your Express API service.');
+  }
+
   if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
+    const body = await response.json();
     throw new Error(body.error || `The request failed (${response.status}).`);
   }
-  if (response.status === 204) return null;
   return response.json();
 }
 

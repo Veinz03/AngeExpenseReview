@@ -19,6 +19,6 @@ The API creates its `expenses`, `incomes`, and `budgets` tables with `CREATE TAB
 ## Deployment
 
 - **Backend (Render Web Service):** set the root directory to this project, build command to `npm install`, start command to `npm start`, and configure `DATABASE_URL` and `CORS_ORIGIN` (the deployed frontend origin). The server binds to `process.env.PORT`.
-- **Frontend (Render Static Site):** set the root directory to this project, build command to `npm install && npm run build`, publish directory to `frontend/dist`, and set `VITE_API_URL` to the backend origin (for example `https://your-api.onrender.com/api`).
+- **Frontend (Render Static Site):** set the root directory to this project, build command to `npm install && npm run build`, publish directory to `frontend/dist`, and set `VITE_API_URL` to the backend origin or API URL (for example `https://your-api.onrender.com` or `https://your-api.onrender.com/api`). The frontend adds `/api` when it is omitted.
 
 Do not commit `.env` or database credentials. For local browser preview, run `npm run dev --workspace frontend -- --host 0.0.0.0` or deploy the generated static site.
