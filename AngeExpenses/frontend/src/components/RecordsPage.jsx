@@ -79,7 +79,7 @@ export default function RecordsPage({ type, records, currency, onAdd, onEdit, on
                   <td className="whitespace-nowrap text-right font-semibold text-ink">{formatMoney(record.amount, currency)}</td>
                   <td><div className="flex justify-end gap-1">
                     <button className="table-action" onClick={() => onEdit(record)} aria-label={`Edit ${isExpense ? 'expense' : 'income'}`}><Pencil size={15} /></button>
-                    <button className="table-action danger" onClick={() => onDelete(record)} aria-label={`Delete ${isExpense ? 'expense' : 'income'}`}><Trash2 size={15} /></button>
+                    <button className="table-action danger record-delete" onClick={() => onDelete(record)} aria-label={`Delete ${isExpense ? 'expense' : 'income'}`}><Trash2 size={15} /><span>Delete</span></button>
                   </div></td>
                 </tr>
               ))}</tbody>
